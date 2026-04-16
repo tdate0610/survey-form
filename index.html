@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>美容 vs 看護 比較</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #dbe2ea;
+      --accent: #2563eb;
+      --accent-soft: #eaf1ff;
+      --pink-soft: #fff3f7;
+      --green-soft: #eefcf4;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px 14px 32px;
+    }
+    .hero, .section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #fef3f7 0%, #eef4ff 100%);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+    }
+    .sub {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+      white-space: pre-line;
+    }
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      background: var(--accent);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+    button.secondary {
+      background: white;
+      color: var(--text);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+    .section {
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .section h2 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+    }
+    .hint {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0 0 12px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 760px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .lane {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .lane.beauty { background: var(--pink-soft); }
+    .lane.nursing { background: var(--green-soft); }
+    .lane h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+    .question {
+      padding: 10px 0;
+      border-top: 1px dashed rgba(107,114,128,0.25);
+    }
+    .question:first-child { border-top: 0; padding-top: 0; }
+    .label {
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .scale {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .scale label {
+      display: block;
+      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 4px;
+      background: white;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .scale input { display: none; }
+    .scale input:checked + span {
+      display: inline-block;
+      width: 100%;
+      padding: 6px 0;
+      background: var(--accent-soft);
+      border-radius: 8px;
+      font-weight: 700;
+      color: #1849a9;
+    }
+    textarea, input[type="text"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.95rem;
+      background: white;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    .single-area textarea { min-height: 74px; }
+    .muted-box {
+      padding: 12px 14px;
+      border: 1px dashed var(--line);
+      border-radius: 16px;
+      background: #fafbfe;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>美容 vs 看護 比較</h1>
+      <p class="sub">使い方: 正解を出すためではなく、気持ちを見える化するためのシート。他人の反応はいったん脇に置き、「好き」「向いている」「続けられる」を分けて見る。点数は 5=かなりそう思う / 3=どちらともいえない / 1=あまりそう思わない</p>
+      <div class="toolbar">
+        <button type="button" onclick="window.print()">印刷 / PDF保存</button>
+        <button type="button" class="secondary" onclick="copyForLINE()">回答をコピーしてLINE返信</button>
+        <button type="button" class="secondary" onclick="clearForm()">入力をリセット</button>
+      </div>
+    </div>
+
+    <form id="surveyForm">
+      <div class="section">
+        <h2>1. まず直感</h2>
+        <div class="grid-2">
+          <div class="lane beauty">
+            <h3>美容</h3>
+            <div class="question"><div class="label">今の気持ちの強さ</div><div class="scale" data-name="b_instinct_strength"></div></div>
+            <div class="question"><div class="label">気になる度合い</div><div class="scale" data-name="b_instinct_interest"></div></div>
+            <div class="question"><div class="label">諦めたくなさ</div><div class="scale" data-name="b_instinct_keep"></div></div>
+          </div>
+          <div class="lane nursing">
+            <h3>看護</h3>
+            <div class="question"><div class="label">今の気持ちの強さ</div><div class="scale" data-name="n_instinct_strength"></div></div>
+            <div class="question"><div class="label">気になる度合い</div><div class="scale" data-name="n_instinct_interest"></div></div>
+            <div class="question"><div class="label">諦めたくなさ</div><div class="scale" data-name="n_instinct_keep"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>2. 好きかどうか</h2>
+        <div class="grid-2">
+          <div class="lane beauty">
+            <h3>美容</h3>
+            <div class="question"><div class="label">学ぶ内容に興味がある</div><div class="scale" data-name="b_like_learn"></div></div>
+            <div class="question"><div class="label">仕事のイメージに惹かれる</div><div class="scale" data-name="b_like_work"></div></div>
+            <div class="question"><div class="label">やっている自分を想像しやすい</div><div class="scale" data-name="b_like_imagine"></div></div>
+            <div class="question"><div class="label">好きな理由</div><textarea name="b_like_reason" placeholder="自由にメモ"></textarea></div>
+          </div>
+          <div class="lane nursing">
+            <h3>看護</h3>
+            <div class="question"><div class="label">学ぶ内容に興味がある</div><div class="scale" data-name="n_like_learn"></div></div>
+            <div class="question"><div class="label">仕事のイメージに惹かれる</div><div class="scale" data-name="n_like_work"></div></div>
+            <div class="question"><div class="label">やっている自分を想像しやすい</div><div class="scale" data-name="n_like_imagine"></div></div>
+            <div class="question"><div class="label">好きな理由</div><textarea name="n_like_reason" placeholder="自由にメモ"></textarea></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>3. 向いていそうか</h2>
+        <p class="hint">数値ではなく、言葉の整理が中心です。</p>
+        <div class="grid-2">
+          <div class="lane beauty">
+            <h3>美容</h3>
+            <div class="question"><div class="label">向いていそうな点</div><textarea name="b_fit_good" placeholder="自由にメモ"></textarea></div>
+            <div class="question"><div class="label">不安な点</div><textarea name="b_fit_worry" placeholder="自由にメモ"></textarea></div>
+          </div>
+          <div class="lane nursing">
+            <h3>看護</h3>
+            <div class="question"><div class="label">向いていそうな点</div><textarea name="n_fit_good" placeholder="自由にメモ"></textarea></div>
+            <div class="question"><div class="label">不安な点</div><textarea name="n_fit_worry" placeholder="自由にメモ"></textarea></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>4. 続けられそうか</h2>
+        <div class="grid-2">
+          <div class="lane beauty">
+            <h3>美容</h3>
+            <div class="question"><div class="label">通学や生活リズムを続けられそう</div><div class="scale" data-name="b_continue_life"></div></div>
+            <div class="question"><div class="label">課題・勉強/実技の積み重ねに耐えられそう</div><div class="scale" data-name="b_continue_work"></div></div>
+            <div class="question"><div class="label">しんどい日でも通い続けられそう</div><div class="scale" data-name="b_continue_hard"></div></div>
+          </div>
+          <div class="lane nursing">
+            <h3>看護</h3>
+            <div class="question"><div class="label">通学や生活リズムを続けられそう</div><div class="scale" data-name="n_continue_life"></div></div>
+            <div class="question"><div class="label">課題・勉強/実技の積み重ねに耐えられそう</div><div class="scale" data-name="n_continue_work"></div></div>
+            <div class="question"><div class="label">しんどい日でも通い続けられそう</div><div class="scale" data-name="n_continue_hard"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>5. 将来の生活として考える</h2>
+        <div class="grid-2">
+          <div class="lane beauty">
+            <h3>美容</h3>
+            <div class="question"><div class="label">将来自分で食べていく道として考えられる</div><div class="scale" data-name="b_future_live"></div></div>
+            <div class="question"><div class="label">資格・免許を取る意味を感じる</div><div class="scale" data-name="b_future_license"></div></div>
+            <div class="question"><div class="label">卒業後の働くイメージが持てる</div><div class="scale" data-name="b_future_image"></div></div>
+          </div>
+          <div class="lane nursing">
+            <h3>看護</h3>
+            <div class="question"><div class="label">将来自分で食べていく道として考えられる</div><div class="scale" data-name="n_future_live"></div></div>
+            <div class="question"><div class="label">資格・免許を取る意味を感じる</div><div class="scale" data-name="n_future_license"></div></div>
+            <div class="question"><div class="label">卒業後の働くイメージが持てる</div><div class="scale" data-name="n_future_image"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>6. 本音チェック</h2>
+        <div class="grid-2">
+          <div class="lane beauty">
+            <h3>美容</h3>
+            <div class="question"><div class="label">一番やってみたいこと / 一番意味を感じること</div><textarea name="b_truth_meaning" placeholder="自由にメモ"></textarea></div>
+            <div class="question"><div class="label">一番楽しそうなこと / 気になること</div><textarea name="b_truth_interest" placeholder="自由にメモ"></textarea></div>
+            <div class="question"><div class="label">一番不安なこと</div><textarea name="b_truth_worry" placeholder="自由にメモ"></textarea></div>
+          </div>
+          <div class="lane nursing">
+            <h3>看護</h3>
+            <div class="question"><div class="label">一番やってみたいこと / 一番意味を感じること</div><textarea name="n_truth_meaning" placeholder="自由にメモ"></textarea></div>
+            <div class="question"><div class="label">一番楽しそうなこと / 気になること</div><textarea name="n_truth_interest" placeholder="自由にメモ"></textarea></div>
+            <div class="question"><div class="label">一番不安なこと</div><textarea name="n_truth_worry" placeholder="自由にメモ"></textarea></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>7. 他人の意見は置いといて</h2>
+        <div class="single-area">
+          <div class="question"><div class="label">他人の反応を抜きにしたら、今どちらをもっと見てみたい？</div><textarea name="free_q1" placeholder="自由にメモ"></textarea></div>
+          <div class="question"><div class="label">誰にも反対されないとしたら、今どちらの学校を見に行きたい？</div><textarea name="free_q2" placeholder="自由にメモ"></textarea></div>
+          <div class="question"><div class="label">「向いてそう」ではなく「本当は気になる」のはどっち？</div><textarea name="free_q3" placeholder="自由にメモ"></textarea></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>8. 今のまとめ</h2>
+        <div class="single-area">
+          <div class="question"><div class="label">今の時点で少し気持ちが強いのは　美容 / 看護 / まだ分からない</div><input type="text" name="final_now" placeholder="例: まだ分からない / 少し美容 / 少し看護" /></div>
+          <div class="question"><div class="label">理由メモ / 次にやること</div><textarea name="final_note" placeholder="自由にメモ"></textarea></div>
+        </div>
+      </div>
+
+
+      <div class="section">
+        <h2>LINE返信用テキスト</h2>
+        <p class="hint">「回答をコピーしてLINE返信」を押すと、下に返信文が作られ、同時にコピーされます。</p>
+        <div class="single-area">
+          <textarea id="lineOutput" placeholder="ここにLINE返信用の文章が表示されます" style="min-height: 220px;"></textarea>
+        </div>
+      </div>
+      <div class="muted-box">入力内容はこの端末のブラウザ内に自動保存されます。あとで同じ端末・同じブラウザで開くと続きから入力できます。</div>
+    </form>
+  </div>
+
+  <script>
+    function buildScale(el) {
+      const name = el.dataset.name;
+      for (let i = 1; i <= 5; i++) {
+        const label = document.createElement('label');
+        label.innerHTML = '<input type="radio" name="' + name + '" value="' + i + '"><span>' + i + '</span>';
+        el.appendChild(label);
+      }
+    }
+
+    document.querySelectorAll('.scale').forEach(buildScale);
+
+    const storageKey = 'compare-survey-simple-v2';
+    const form = document.getElementById('surveyForm');
+
+    function saveForm() {
+      const data = {};
+      form.querySelectorAll('input, textarea').forEach(el => {
+        if (el.type === 'radio') {
+          if (el.checked) data[el.name] = el.value;
+        } else {
+          data[el.name] = el.value;
+        }
+      });
+      localStorage.setItem(storageKey, JSON.stringify(data));
+    }
+
+    function loadForm() {
+      const raw = localStorage.getItem(storageKey);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      form.querySelectorAll('input, textarea').forEach(el => {
+        if (!(el.name in data)) return;
+        if (el.type === 'radio') {
+          el.checked = (el.value === data[el.name]);
+        } else {
+          el.value = data[el.name];
+        }
+      });
+    }
+
+    function clearForm() {
+      if (!confirm('入力内容をリセットしますか？')) return;
+      localStorage.removeItem(storageKey);
+      form.reset();
+      location.reload();
+    }
+
+
+    function getValue(name) {
+      const checked = form.querySelector('input[name="' + name + '"]:checked');
+      if (checked) return checked.value;
+      const el = form.querySelector('[name="' + name + '"]');
+      return el ? (el.value || '').trim() : '';
+    }
+
+    function pickText(v) {
+      return v && String(v).trim() ? String(v).trim() : '未記入';
+    }
+
+    async function copyForLINE() {
+      const sections = [];
+      sections.push('【美容 vs 看護 比較シート】');
+      sections.push('');
+
+      sections.push('■ 1. まず直感');
+      sections.push('美容  今の気持ちの強さ: ' + pickText(getValue('b_instinct_strength')) + ' / 気になる度合い: ' + pickText(getValue('b_instinct_interest')) + ' / 諦めたくなさ: ' + pickText(getValue('b_instinct_keep')));
+      sections.push('看護  今の気持ちの強さ: ' + pickText(getValue('n_instinct_strength')) + ' / 気になる度合い: ' + pickText(getValue('n_instinct_interest')) + ' / 諦めたくなさ: ' + pickText(getValue('n_instinct_keep')));
+      sections.push('');
+
+      sections.push('■ 2. 好きかどうか');
+      sections.push('美容  学ぶ内容: ' + pickText(getValue('b_like_learn')) + ' / 仕事イメージ: ' + pickText(getValue('b_like_work')) + ' / 想像しやすさ: ' + pickText(getValue('b_like_imagine')));
+      sections.push('美容  好きな理由: ' + pickText(getValue('b_like_reason')));
+      sections.push('看護  学ぶ内容: ' + pickText(getValue('n_like_learn')) + ' / 仕事イメージ: ' + pickText(getValue('n_like_work')) + ' / 想像しやすさ: ' + pickText(getValue('n_like_imagine')));
+      sections.push('看護  好きな理由: ' + pickText(getValue('n_like_reason')));
+      sections.push('');
+
+      sections.push('■ 3. 向いていそうか');
+      sections.push('美容  向いていそうな点: ' + pickText(getValue('b_fit_good')));
+      sections.push('美容  不安な点: ' + pickText(getValue('b_fit_worry')));
+      sections.push('看護  向いていそうな点: ' + pickText(getValue('n_fit_good')));
+      sections.push('看護  不安な点: ' + pickText(getValue('n_fit_worry')));
+      sections.push('');
+
+      sections.push('■ 4. 続けられそうか');
+      sections.push('美容  生活リズム: ' + pickText(getValue('b_continue_life')) + ' / 積み重ね: ' + pickText(getValue('b_continue_work')) + ' / しんどい日: ' + pickText(getValue('b_continue_hard')));
+      sections.push('看護  生活リズム: ' + pickText(getValue('n_continue_life')) + ' / 積み重ね: ' + pickText(getValue('n_continue_work')) + ' / しんどい日: ' + pickText(getValue('n_continue_hard')));
+      sections.push('');
+
+      sections.push('■ 5. 将来の生活として考える');
+      sections.push('美容  自立: ' + pickText(getValue('b_future_live')) + ' / 資格・免許の意味: ' + pickText(getValue('b_future_license')) + ' / 卒業後のイメージ: ' + pickText(getValue('b_future_image')));
+      sections.push('看護  自立: ' + pickText(getValue('n_future_live')) + ' / 資格・免許の意味: ' + pickText(getValue('n_future_license')) + ' / 卒業後のイメージ: ' + pickText(getValue('n_future_image')));
+      sections.push('');
+
+      sections.push('■ 6. 本音チェック');
+      sections.push('美容  やってみたいこと / 意味を感じること: ' + pickText(getValue('b_truth_meaning')));
+      sections.push('美容  楽しそう / 気になること: ' + pickText(getValue('b_truth_interest')));
+      sections.push('美容  一番不安なこと: ' + pickText(getValue('b_truth_worry')));
+      sections.push('看護  やってみたいこと / 意味を感じること: ' + pickText(getValue('n_truth_meaning')));
+      sections.push('看護  楽しそう / 気になること: ' + pickText(getValue('n_truth_interest')));
+      sections.push('看護  一番不安なこと: ' + pickText(getValue('n_truth_worry')));
+      sections.push('');
+
+      sections.push('■ 7. 他人の意見は置いといて');
+      sections.push('他人の反応を抜きにしたらもっと見てみたい方: ' + pickText(getValue('free_q1')));
+      sections.push('誰にも反対されないとしたら見に行きたい学校: ' + pickText(getValue('free_q2')));
+      sections.push('本当は気になる方: ' + pickText(getValue('free_q3')));
+      sections.push('');
+
+      sections.push('■ 8. 今のまとめ');
+      sections.push('今の時点で少し気持ちが強いのは: ' + pickText(getValue('final_now')));
+      sections.push('理由メモ / 次にやること: ' + pickText(getValue('final_note')));
+
+      const text = sections.join('\n');
+      const output = document.getElementById('lineOutput');
+      output.value = text;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        alert('LINE返信用の文章をコピーしました。LINEに貼り付けて返信してください。');
+      } catch (e) {
+        output.focus();
+        output.select();
+        alert('返信文を作成しました。コピーしてLINEに貼り付けてください。');
+      }
+    }
+
+    loadForm();
+    form.addEventListener('input', saveForm);
+    form.addEventListener('change', saveForm);
+    window.clearForm = clearForm;
+    window.copyForLINE = copyForLINE;
+  </script>
+</body>
+</html>
